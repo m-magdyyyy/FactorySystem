@@ -1,0 +1,255 @@
+<!-- Manufacturing System Modals -->
+
+<!-- Suppliers Management Modal -->
+<div id="suppliers-modal" class="modal fixed inset-0 bg-gray-600 bg-opacity-50 h-full w-full hidden z-50 overflow-y-auto">
+    <div class="relative top-10 mx-auto p-5 border w-full max-w-4xl shadow-lg rounded-md bg-white">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-2xl font-semibold">إدارة الموردين</h3>
+            <button id="close-suppliers-modal" class="text-gray-400 text-3xl hover:text-gray-600">&times;</button>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Add Supplier Form -->
+            <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-semibold mb-4">إضافة مورد جديد</h4>
+                <form id="add-supplier-form" class="space-y-3">
+                    <div>
+                        <label for="supplier-name" class="block mb-1 font-medium text-sm">اسم المورد</label>
+                        <input type="text" id="supplier-name" class="w-full p-2 border border-gray-300 rounded-md" required>
+                    </div>
+                    <div>
+                        <label for="supplier-phone" class="block mb-1 font-medium text-sm">رقم التليفون</label>
+                        <input type="tel" id="supplier-phone" class="w-full p-2 border border-gray-300 rounded-md">
+                    </div>
+                    <div>
+                        <label for="supplier-address" class="block mb-1 font-medium text-sm">العنوان</label>
+                        <textarea id="supplier-address" rows="2" class="w-full p-2 border border-gray-300 rounded-md"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-orange-600 text-white font-bold py-2 px-4 rounded-md hover:bg-orange-700">إضافة مورد</button>
+                </form>
+            </div>
+
+            <!-- Suppliers List -->
+            <div>
+                <h4 class="font-semibold mb-4">قائمة الموردين</h4>
+                <div id="suppliers-list" class="space-y-2 max-h-96 overflow-y-auto"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Raw Materials Management Modal -->
+<div id="raw-materials-modal" class="modal fixed inset-0 bg-gray-600 bg-opacity-50 h-full w-full hidden z-50 overflow-y-auto">
+    <div class="relative top-10 mx-auto p-5 border w-full max-w-5xl shadow-lg rounded-md bg-white">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-2xl font-semibold">إدارة المواد الخام</h3>
+            <button id="close-raw-materials-modal" class="text-gray-400 text-3xl hover:text-gray-600">&times;</button>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Add Raw Material Form -->
+            <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-semibold mb-4">إضافة مادة خام جديدة</h4>
+                <form id="add-raw-material-form" class="space-y-3">
+                    <div>
+                        <label for="material-name" class="block mb-1 font-medium text-sm">اسم المادة</label>
+                        <input type="text" id="material-name" class="w-full p-2 border border-gray-300 rounded-md" placeholder="مثل: صوف بكر، صبغة حمراء" required>
+                    </div>
+                    <div>
+                        <label for="material-unit" class="block mb-1 font-medium text-sm">الوحدة</label>
+                        <select id="material-unit" class="w-full p-2 border border-gray-300 rounded-md" required>
+                            <option value="كيلو">كيلو</option>
+                            <option value="جرام">جرام</option>
+                            <option value="لتر">لتر</option>
+                            <option value="شكارة">شكارة</option>
+                            <option value="قطعة">قطعة</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="material-category" class="block mb-1 font-medium text-sm">الفئة</label>
+                        <select id="material-category" class="w-full p-2 border border-gray-300 rounded-md" required>
+                            <option value="صوف خام">صوف خام</option>
+                            <option value="أصباغ">أصباغ</option>
+                            <option value="كيماويات">كيماويات</option>
+                            <option value="مواد مساعدة">مواد مساعدة</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="material-min-stock" class="block mb-1 font-medium text-sm">الحد الأدنى للمخزون</label>
+                        <input type="number" id="material-min-stock" min="0" class="w-full p-2 border border-gray-300 rounded-md">
+                    </div>
+                    <button type="submit" class="w-full bg-amber-600 text-white font-bold py-2 px-4 rounded-md hover:bg-amber-700">إضافة مادة خام</button>
+                </form>
+            </div>
+
+            <!-- Purchase Order Form -->
+            <div class="bg-blue-50 p-4 rounded-lg">
+                <h4 class="font-semibold mb-4">شراء مواد خام</h4>
+                <form id="purchase-order-form" class="space-y-3">
+                    <div>
+                        <label for="purchase-supplier" class="block mb-1 font-medium text-sm">المورد</label>
+                        <select id="purchase-supplier" class="w-full p-2 border border-gray-300 rounded-md" required>
+                            <option value="">اختر مورد</option>
+                        </select>
+                    </div>
+                    <div id="purchase-items" class="space-y-2">
+                        <div class="purchase-item border p-2 rounded">
+                            <div class="grid grid-cols-2 gap-2">
+                                <select class="material-select w-full p-1 border border-gray-300 rounded text-sm" required>
+                                    <option value="">اختر مادة</option>
+                                </select>
+                                <input type="number" class="quantity-input w-full p-1 border border-gray-300 rounded text-sm" placeholder="الكمية" min="0" step="0.1" required>
+                            </div>
+                            <input type="number" class="unit-cost-input w-full p-1 border border-gray-300 rounded text-sm mt-1" placeholder="سعر الوحدة" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    <button type="button" id="add-purchase-item" class="w-full bg-green-500 text-white py-1 px-2 rounded text-sm">+ إضافة مادة أخرى</button>
+                    <div>
+                        <label for="purchase-paid" class="block mb-1 font-medium text-sm">المبلغ المدفوع</label>
+                        <input type="number" id="purchase-paid" min="0" step="0.01" value="0" class="w-full p-2 border border-gray-300 rounded-md">
+                    </div>
+                    <div>
+                        <label for="purchase-notes" class="block mb-1 font-medium text-sm">ملاحظات</label>
+                        <textarea id="purchase-notes" rows="2" class="w-full p-2 border border-gray-300 rounded-md"></textarea>
+                    </div>
+                    <div class="bg-gray-100 p-2 rounded text-center">
+                        <span class="font-bold">الإجمالي: </span>
+                        <span id="purchase-total" class="text-lg font-bold text-blue-600">0 ج.م</span>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-700">تسجيل عملية شراء</button>
+                </form>
+            </div>
+
+            <!-- Raw Materials List -->
+            <div>
+                <h4 class="font-semibold mb-4">مخزون المواد الخام</h4>
+                <div id="raw-materials-list" class="space-y-2 max-h-96 overflow-y-auto"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BOM (Bill of Materials) Management Modal -->
+<div id="bom-modal" class="modal fixed inset-0 bg-gray-600 bg-opacity-50 h-full w-full hidden z-50 overflow-y-auto">
+    <div class="relative top-10 mx-auto p-5 border w-full max-w-4xl shadow-lg rounded-md bg-white">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-2xl font-semibold">إدارة وصفات الإنتاج (BOM)</h3>
+            <button id="close-bom-modal" class="text-gray-400 text-3xl hover:text-gray-600">&times;</button>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Add BOM Form -->
+            <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-semibold mb-4">إنشاء وصفة إنتاج جديدة</h4>
+                <form id="add-bom-form" class="space-y-3">
+                    <div>
+                        <label for="bom-product-name" class="block mb-1 font-medium text-sm">اسم المنتج النهائي</label>
+                        <input type="text" id="bom-product-name" class="w-full p-2 border border-gray-300 rounded-md" placeholder="مثل: بلوفر أحمر مقاس L" required>
+                    </div>
+                    <div>
+                        <label for="bom-output-quantity" class="block mb-1 font-medium text-sm">كمية الإنتاج المستهدفة</label>
+                        <input type="number" id="bom-output-quantity" min="1" class="w-full p-2 border border-gray-300 rounded-md" placeholder="مثل: 100 قطعة" required>
+                    </div>
+                    <div>
+                        <label class="block mb-2 font-medium text-sm">المواد المطلوبة</label>
+                        <div id="bom-materials" class="space-y-2">
+                            <div class="bom-material border p-2 rounded">
+                                <div class="grid grid-cols-3 gap-2">
+                                    <select class="bom-stage-select w-full p-1 border border-gray-300 rounded text-sm" required>
+                                        <option value="">اختر نوع المادة</option>
+                                        <option value="raw">مادة خام</option>
+                                        <option value="wip">إنتاج تحت التشغيل</option>
+                                    </select>
+                                    <select class="bom-material-select w-full p-1 border border-gray-300 rounded text-sm" required>
+                                        <option value="">اختر المادة</option>
+                                    </select>
+                                    <input type="number" class="bom-quantity-input w-full p-1 border border-gray-300 rounded text-sm" placeholder="الكمية" min="0" step="0.1" required>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" id="add-bom-material" class="w-full mt-2 bg-green-500 text-white py-1 px-2 rounded text-sm">+ إضافة مادة</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="bom-labor-cost" class="block mb-1 font-medium text-sm">تكلفة العمالة</label>
+                            <input type="number" id="bom-labor-cost" min="0" step="0.01" class="w-full p-2 border border-gray-300 rounded-md">
+                        </div>
+                        <div>
+                            <label for="bom-overhead-cost" class="block mb-1 font-medium text-sm">تكاليف عامة</label>
+                            <input type="number" id="bom-overhead-cost" min="0" step="0.01" class="w-full p-2 border border-gray-300 rounded-md">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="bom-notes" class="block mb-1 font-medium text-sm">ملاحظات</label>
+                        <textarea id="bom-notes" rows="2" class="w-full p-2 border border-gray-300 rounded-md"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-rose-600 text-white font-bold py-2 px-4 rounded-md hover:bg-rose-700">حفظ الوصفة</button>
+                </form>
+            </div>
+
+            <!-- BOM List -->
+            <div>
+                <h4 class="font-semibold mb-4">قائمة وصفات الإنتاج</h4>
+                <div id="bom-list" class="space-y-2 max-h-96 overflow-y-auto"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Work Orders Management Modal -->
+<div id="work-orders-modal" class="modal fixed inset-0 bg-gray-600 bg-opacity-50 h-full w-full hidden z-50 overflow-y-auto">
+    <div class="relative top-10 mx-auto p-5 border w-full max-w-5xl shadow-lg rounded-md bg-white">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-2xl font-semibold">إدارة أوامر التشغيل</h3>
+            <button id="close-work-orders-modal" class="text-gray-400 text-3xl hover:text-gray-600">&times;</button>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Create Work Order Form -->
+            <div class="bg-gray-50 p-4 rounded-lg">
+                <h4 class="font-semibold mb-4">إنشاء أمر تشغيل جديد</h4>
+                <form id="create-work-order-form" class="space-y-3">
+                    <div>
+                        <label for="work-order-bom" class="block mb-1 font-medium text-sm">اختر وصفة الإنتاج</label>
+                        <select id="work-order-bom" class="w-full p-2 border border-gray-300 rounded-md" required>
+                            <option value="">اختر وصفة إنتاج</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="work-order-quantity" class="block mb-1 font-medium text-sm">الكمية المطلوب إنتاجها</label>
+                        <input type="number" id="work-order-quantity" min="1" class="w-full p-2 border border-gray-300 rounded-md" required>
+                    </div>
+                    <div id="work-order-materials-preview" class="bg-blue-50 p-3 rounded hidden">
+                        <h5 class="font-medium text-sm mb-2">المواد المطلوبة:</h5>
+                        <div id="materials-preview-list"></div>
+                    </div>
+                    <div>
+                        <label for="work-order-notes" class="block mb-1 font-medium text-sm">ملاحظات</label>
+                        <textarea id="work-order-notes" rows="2" class="w-full p-2 border border-gray-300 rounded-md"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-600 text-white font-bold py-2 px-4 rounded-md hover:bg-emerald-700">إنشاء أمر تشغيل</button>
+                </form>
+            </div>
+
+            <!-- Work Orders List -->
+            <div>
+                <h4 class="font-semibold mb-4">قائمة أوامر التشغيل</h4>
+                <div id="work-orders-list" class="space-y-2 max-h-96 overflow-y-auto"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- WIP Inventory Modal -->
+<div id="wip-inventory-modal" class="modal fixed inset-0 bg-gray-600 bg-opacity-50 h-full w-full hidden z-50 overflow-y-auto">
+    <div class="relative top-10 mx-auto p-5 border w-full max-w-4xl shadow-lg rounded-md bg-white">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-2xl font-semibold">مخزون الإنتاج تحت التشغيل</h3>
+            <button id="close-wip-inventory-modal" class="text-gray-400 text-3xl hover:text-gray-600">&times;</button>
+        </div>
+        
+        <div id="wip-inventory-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+</div>
+
+<!-- END Manufacturing System Modals -->

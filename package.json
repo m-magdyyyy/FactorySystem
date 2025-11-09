@@ -1,0 +1,56 @@
+{
+  "name": "factory-management-system",
+  "version": "1.0.0",
+  "description": "نظام إدارة المصنع المتكامل لسطح المكتب",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "build": "electron-builder",
+    "obfuscate": "node obfuscate.js",
+    "start:license": "node license-server.js"
+  },
+  "keywords": [
+    "Electron",
+    "Factory",
+    "Management"
+  ],
+  "author": "Gemini",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^28.2.3",
+    "electron-builder": "^24.9.1",
+    "javascript-obfuscator": "^4.1.1"
+  },
+  "dependencies": {
+    "nedb-promises": "^6.2.3",
+    "express": "^4.19.2",
+    "node-fetch": "^2.6.12",
+    "node-machine-id": "^1.1.12"
+  },
+  "build": {
+    "appId": "com.mycompany.factorysystem",
+    "productName": "نظام إدارة المصنع",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "manufacturing_system.js",
+      "manufacturing_dashboard.js",
+      "manufacturing_modals.html",
+      "package.json",
+      "icon.ico"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico"
+    }
+  }
+}
